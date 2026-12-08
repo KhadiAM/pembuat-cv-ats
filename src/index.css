@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3f1ec;
+  --ink: #17160f;
+  --muted: #6d695f;
+  --rule: #d8d4ca;
+  --signal: #b83a18;
+  --ok: #2f7a4c;
+  --raised: #ebe8e1;
+  --card: #fbfaf7;
+  --card-shadow: 0 1px 0 rgb(23 22 15 / 0.03), 0 18px 40px -26px rgb(23 22 15 / 0.35);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111110;
+    --ink: #ebe9e3;
+    --muted: #8f8b82;
+    --rule: #2a2926;
+    --signal: #ff7247;
+    --ok: #6cc893;
+    --raised: #1a1a18;
+    --card: #181816;
+    --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 18px 40px -22px rgb(0 0 0 / 0.75);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+  --color-raised: var(--raised);
+  --color-card: var(--card);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field:focus {
+  border-color: var(--signal);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 8%, var(--paper));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Halaman CV ---------- */
+.cv-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 0 rgb(23 22 15 / 0.04), 0 24px 50px -30px rgb(23 22 15 / 0.45);
+  border-radius: 6px;
+  /* Font standar yang aman dibaca ATS */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
+.cv-head h1 { font-size: 27px; font-weight: 700; margin: 0; letter-spacing: 0.2px; }
+.cv-title { margin: 2px 0 0; font-size: 15px; }
+.cv-contact { margin: 6px 0 0; font-size: 12.5px; color: #333; }
+.cv-section { margin-top: 16px; }
+.cv-section h2 {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 0 7px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #111;
+}
+.cv-section p { margin: 0; }
+.cv-entry { margin-bottom: 9px; }
+.cv-row { display: flex; justify-content: space-between; gap: 16px; }
+.cv-date { white-space: nowrap; }
+.cv-sub { font-style: italic; }
+.cv-section ul { margin: 3px 0 0; padding-left: 18px; list-style: disc; }
+.cv-section li { margin: 1.5px 0; }
+.cv-section ul.cv-plain { padding-left: 0; list-style: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; }
+  .print-hide { display: none !important; }
+  .print-plain { padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; max-width: none !important; }
+  .cv-wrap { height: auto !important; overflow: visible; }
+  .cv-page {
+    position: static;
+    transform: none !important;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .cv-entry { break-inside: avoid; }
+}
