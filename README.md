@@ -56,4 +56,4 @@ Data contoh di aplikasi memakai orang dan perusahaan fiktif.
 
 ## Teknologi
 
-React 19, Vite, Tailwind CSS, Vitest.
+React 19, Vite, Tailwind CSS, Vitest. Font editor: Inter. Isi CV memakai Arial supaya aman dibaca ATS.
